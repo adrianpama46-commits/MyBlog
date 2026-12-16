@@ -9,6 +9,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PricingController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\TrashController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -63,3 +64,9 @@ Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.
 Route::resource('blogs', BlogController::class);
 Route::post('/blogs/{blog}/comments', [\App\Http\Controllers\CommentController::class, 'store'])->name('comments.store');
 Route::delete('/comments/{comment}', [\App\Http\Controllers\CommentController::class, 'destroy'])->name('comments.destroy');
+
+Route::get('/trash', [TrashController::class, 'index'])->name('trash.index');
+Route::patch('/trash/users/{id}/restore', [TrashController::class, 'restoreUser'])->name('trash.users.restore');
+Route::patch('/trash/blogs/{id}/restore', [TrashController::class, 'restoreBlog'])->name('trash.blogs.restore');
+Route::delete('/trash/users/{id}/force-delete', [TrashController::class, 'forceDeleteUser'])->name('trash.users.force-delete');
+Route::delete('/trash/blogs/{id}/force-delete', [TrashController::class, 'forceDeleteBlog'])->name('trash.blogs.force-delete');

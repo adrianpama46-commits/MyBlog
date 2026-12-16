@@ -11,6 +11,9 @@
       <li class="nav-item">
         <a @class(['nav-link', 'active' => request()->routeIs('blogs.create')]) href="{{ route('blogs.create') }}">New blog</a>
       </li>
+      <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('trash.*') ? 'active' : '' }}" href="{{ route('trash.index') }}">Trash</a>
+      </li>
     </ul>
   </div>
 </nav>
